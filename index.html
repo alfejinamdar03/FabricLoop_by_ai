@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FabricLoop — Give Every Fabric a Second Life</title>
+  <style>
+    /* =========================================
+       1. COLOR VARIABLES & BASE STYLES
+       ========================================= */
+    :root {
+      --cream: #FAF7F0;
+      --cream-dark: #EFE9DC;
+      --white: #FFFFFF;
+      --green-dark: #1B4332;
+      --green-mid: #2D6A4F;
+      --green-light: #E6F0EA;
+      --green-border: #C5D9CD;
+      --text-dark: #1E2923;
+      --text-muted: #52635A;
+      --error-bg: #FDECEC;
+      --error-border: #F5C2C2;
+      --error-text: #9B2226;
+      --warn-bg: #FFF8E8;
+      --warn-border: #EBD7A7;
+      --warn-text: #6E4B00;
+      --shadow-sm: 0 2px 8px rgba(27, 67, 50, 0.06);
+      --shadow-md: 0 8px 24px rgba(27, 67, 50, 0.09);
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================
+       2. NAVIGATION BAR
+       ========================================= */
+    .navbar {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--cream-dark);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.96rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-mid);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--green-border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      color: var(--green-dark);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       3. BUTTONS
+       ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--green-dark);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--green-mid);
+    }
+
+    .btn-secondary {
+      background-color: var(--white);
+      color: var(--green-dark);
+      border-color: var(--green-dark);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--green-light);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.92rem;
+    }
+
+    /* =========================================
+       4. HERO SECTION (FEATURE 1)
+       ========================================= */
+    .hero {
+      padding: 56px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--green-light);
+      color: var(--green-dark);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      line-height: 1.15;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--green-mid);
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-illustration-card {
+      background-color: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .hero-illustration-caption {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Process Steps */
+    .section {
+      padding: 52px 0;
+    }
+
+    .section-white {
+      background-color: var(--white);
+      border-top: 1px solid var(--cream-dark);
+      border-bottom: 1px solid var(--cream-dark);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 36px;
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .step-card {
+      background-color: var(--cream);
+      border: 1px solid var(--cream-dark);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .step-number {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--green-dark);
+      color: var(--white);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      color: var(--green-dark);
+      margin-bottom: 8px;
+      font-size: 1.12rem;
+    }
+
+    .step-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* =========================================
+       5. FABRIC DETAILS FORM (FEATURE 2)
+       ========================================= */
+    .form-card {
+      background-color: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-group {
+      margin-bottom: 26px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+      font-size: 1.02rem;
+    }
+
+    .form-hint {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .option-pill {
+      position: relative;
+    }
+
+    .option-pill input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .option-pill label {
+      display: inline-block;
+      padding: 10px 16px;
+      background-color: var(--cream);
+      border: 1.5px solid var(--green-border);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .option-pill label:hover {
+      background-color: var(--green-light);
+    }
+
+    .option-pill input:checked + label {
+      background-color: var(--green-dark);
+      color: var(--white);
+      border-color: var(--green-dark);
+    }
+
+    .option-pill input:focus-visible + label {
+      outline: 3px solid var(--green-mid);
+      outline-offset: 2px;
+    }
+
+    .form-error {
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    /* =========================================
+       6. RECOMMENDATIONS SECTION (FEATURE 3)
+       ========================================= */
+    .summary-bar {
+      background-color: var(--green-light);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .summary-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .summary-tag {
+      background-color: var(--white);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .rule-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .rec-card {
+      background-color: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .rec-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .rec-rank {
+      display: inline-block;
+      background-color: var(--green-light);
+      color: var(--green-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .rec-match-count {
+      display: inline-block;
+      background-color: var(--cream);
+      color: var(--green-mid);
+      border: 1px solid var(--green-border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .rec-card h3 {
+      color: var(--green-dark);
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .rec-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    .rec-why {
+      background-color: var(--cream);
+      border-left: 3px solid var(--green-mid);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.89rem;
+      margin-bottom: 12px;
+    }
+
+    .rec-extra {
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+    }
+
+    .rec-extra.rec-extra-clear {
+      background-color: var(--green-light);
+      border-color: var(--green-border);
+      color: var(--green-dark);
+    }
+
+    .rec-meta {
+      list-style: none;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .rec-meta strong {
+      color: var(--green-dark);
+    }
+
+    /* =========================================
+       7. FABRIC RESCUE SCORE & INSTRUCTIONS
+       ========================================= */
+    .rescue-score-card {
+      background-color: var(--green-light);
+      border: 1.5px solid var(--green-border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rescue-score-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--green-border);
+      margin-bottom: 16px;
+    }
+
+    .rescue-score-header h3 {
+      color: var(--green-dark);
+      font-size: 1.35rem;
+      margin-bottom: 2px;
+    }
+
+    .rescue-score-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .rescue-badge {
+      background-color: var(--green-dark);
+      color: var(--white);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .rescue-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .rescue-item {
+      background-color: var(--white);
+      border: 1px solid var(--green-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .rescue-item-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--green-mid);
+      margin-bottom: 4px;
+    }
+
+    .rescue-item-value {
+      font-weight: 600;
+      color: var(--text-dark);
+      font-size: 0.96rem;
+    }
+
+    .rescue-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .rescue-detail-box {
+      background-color: var(--white);
+      border: 1px solid var(--green-border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.93rem;
+    }
+
+    .rescue-detail-box strong {
+      display: block;
+      color: var(--green-dark);
+      margin-bottom: 4px;
+    }
+
+    .rescue-disclaimer {
+      margin-top: 12px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .instructions-card {
+      background-color: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .instructions-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--cream-dark);
+      margin-bottom: 24px;
+    }
+
+    .instructions-top h2 {
+      color: var(--green-dark);
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .meta-badge {
+      background-color: var(--green-light);
+      color: var(--green-dark);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .instructions-columns {
+      display: grid;
+      grid-template-columns: 0.9fr 1.4fr;
+      gap: 28px;
+    }
+
+    .box-panel {
+      background-color: var(--cream);
+      border: 1px solid var(--cream-dark);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .box-panel h3 {
+      color: var(--green-dark);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .materials-list {
+      padding-left: 20px;
+      color: var(--text-dark);
+    }
+
+    .materials-list li {
+      margin-bottom: 6px;
+    }
+
+    .safety-box {
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .safety-box h3 {
+      color: #7A5200;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .safety-box ul {
+      padding-left: 18px;
+      font-size: 0.92rem;
+      color: #5C430D;
+    }
+
+    .safety-box li {
+      margin-bottom: 5px;
+    }
+
+    .numbered-steps {
+      list-style: none;
+      counter-reset: step-counter;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .numbered-steps li {
+      counter-increment: step-counter;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background-color: var(--cream);
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--cream-dark);
+    }
+
+    .numbered-steps li::before {
+      content: counter(step-counter);
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--green-dark);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .quick-guides-bar {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--cream-dark);
+    }
+
+    .quick-guides-bar p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .guide-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .guide-chip {
+      background-color: var(--cream);
+      border: 1px solid var(--green-border);
+      color: var(--green-dark);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .guide-chip:hover,
+    .guide-chip.active {
+      background-color: var(--green-dark);
+      color: var(--white);
+      border-color: var(--green-dark);
+    }
+
+    /* =========================================
+       8. COMMUNITY REUSE CHALLENGE (OPTIONAL)
+       ========================================= */
+    .challenge-card {
+      background-color: var(--cream);
+      border: 1.5px solid var(--green-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .challenge-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 24px 0;
+    }
+
+    .challenge-step {
+      background-color: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .challenge-step strong {
+      display: block;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+      font-size: 1.02rem;
+    }
+
+    .challenge-step p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .challenge-share-box {
+      background-color: var(--white);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .challenge-message-preview {
+      background-color: var(--cream);
+      border-left: 3px solid var(--green-mid);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.93rem;
+      color: var(--text-dark);
+    }
+
+    .challenge-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .challenge-status {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--green-mid);
+    }
+
+    /* =========================================
+       9. ABOUT & IMPACT SECTION
+       ========================================= */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .impact-card {
+      background-color: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .impact-card h3 {
+      color: var(--green-dark);
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .impact-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .hackathon-note {
+      margin-top: 26px;
+      background-color: var(--green-light);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      color: var(--green-dark);
+      font-size: 0.95rem;
+    }
+
+    /* =========================================
+       10. FOOTER
+       ========================================= */
+    footer {
+      background-color: var(--green-dark);
+      color: var(--cream);
+      padding: 32px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    footer .footer-tagline {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* =========================================
+       11. RESPONSIVE DESIGN
+       ========================================= */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .cards-grid,
+      .steps-grid,
+      .impact-grid,
+      .instructions-columns,
+      .rescue-grid,
+      .rescue-details,
+      .challenge-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background-color: var(--white);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 20px;
+        gap: 14px;
+        border-bottom: 1px solid var(--cream-dark);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .form-card,
+      .instructions-card,
+      .rescue-score-card,
+      .challenge-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="FabricLoop Home">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" fill="#E6F0EA" stroke="#1B4332" stroke-width="2"/>
+          <path d="M12 20C12 14.5 16.5 10.5 23.5 10.5C23.5 17.5 19.5 22 14 22" stroke="#1B4332" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11 24.5C15.5 24.5 19.5 22.5 22.5 18.5" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"/>
+          <path d="M24 23.5L26 20.5L22.5 20" stroke="#1B4332" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>FabricLoop</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        Menu
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#fabric-form-section">Reuse Finder</a></li>
+        <li><a href="#instructions-section" id="navInstructionsLink">Sample Guides</a></li>
+        <li><a href="#community-challenge">Challenge</a></li>
+        <li><a href="#about-impact">About &amp; Impact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= FEATURE 1: HOMEPAGE ================= -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Eco-Friendly Reuse Guide</span>
+          <h1>FabricLoop</h1>
+          <p class="tagline">"Give Every Fabric a Second Life."</p>
+          <p class="hero-desc">
+            Got old shirts, worn-out jeans, or leftover cloth pieces at home? FabricLoop helps you
+            turn unused fabric into practical everyday items with simple, beginner-friendly steps.
+            No account or login needed.
+          </p>
+          <div class="hero-actions">
+            <a href="#fabric-form-section" class="btn btn-primary" id="startBtn">
+              Start Reusing Fabric
+            </a>
+            <a href="#instructions-section" class="btn btn-secondary" id="browseGuidesBtn">
+              Browse Step-by-Step Guides
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-illustration-card">
+          <svg viewBox="0 0 360 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration showing an old t-shirt being recycled into a tote bag and pouch">
+            <rect width="360" height="230" rx="14" fill="#FAF7F0"/>
+            <g transform="translate(30, 58)">
+              <path d="M24 12L44 4H68L88 12L104 34L88 48L78 40V98H34V40L24 48L8 34L24 12Z" fill="#D8E8DF" stroke="#1B4332" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M46 4C48 12 64 12 66 4" stroke="#1B4332" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="56" y="122" text-anchor="middle" fill="#1B4332" font-size="12" font-weight="600" font-family="sans-serif">Old Fabric</text>
+            </g>
+
+            <path d="M148 92C170 62 204 62 222 86" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 5"/>
+            <path d="M214 87L224 88L222 77" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M218 142C196 168 164 168 146 144" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 5"/>
+            <path d="M154 143L144 142L146 153" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <g transform="translate(232, 46)">
+              <path d="M26 32C26 14 48 14 48 32" stroke="#1B4332" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="14" y="32" width="46" height="54" rx="6" fill="#FFFFFF" stroke="#1B4332" stroke-width="2.5"/>
+              <path d="M28 54L37 64L48 48" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="37" y="106" text-anchor="middle" fill="#1B4332" font-size="11" font-weight="600" font-family="sans-serif">Tote Bag</text>
+            </g>
+
+            <g transform="translate(260, 148)">
+              <rect x="8" y="8" width="52" height="32" rx="6" fill="#1B4332"/>
+              <line x1="8" y1="18" x2="60" y2="18" stroke="#FAF7F0" stroke-width="2"/>
+              <circle cx="34" cy="18" r="3" fill="#FAF7F0"/>
+              <text x="34" y="56" text-anchor="middle" fill="#1B4332" font-size="11" font-weight="600" font-family="sans-serif">Pouch</text>
+            </g>
+          </svg>
+          <p class="hero-illustration-caption">
+            Turn old clothes and cloth scraps into bags, pouches, organizers, and home items.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <h2>How FabricLoop Works</h2>
+          <p>Follow three easy steps to reuse the fabric you already have at home.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h3>Enter your fabric details</h3>
+            <p>Tell us your fabric type, size, condition, tools at home, and what you would like to make.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h3>Discover suitable reuse ideas</h3>
+            <p>See three matching project ideas chosen using rule-based matching tailored to your answers.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h3>Follow simple instructions</h3>
+            <p>Open clear, step-by-step guides with required materials, time estimates, and safety tips.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURE 2: FABRIC DETAILS FORM ================= -->
+    <section id="fabric-form-section" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Tell Us About Your Fabric</h2>
+          <p>Select one option in each category (and any tools you have) to get three reuse recommendations.</p>
+        </div>
+
+        <form id="fabricForm" class="form-card" novalidate>
+          <div id="formError" class="form-error hidden" role="alert"></div>
+
+          <!-- 1. Fabric Type -->
+          <div class="form-group">
+            <span class="form-label">1. Fabric Type *</span>
+            <span class="form-hint">Choose the material closest to your clothing or fabric scrap.</span>
+            <div class="options-grid">
+              <div class="option-pill"><input type="radio" name="fabricType" id="ft-cotton" value="Cotton"><label for="ft-cotton">Cotton</label></div>
+              <div class="option-pill"><input type="radio" name="fabricType" id="ft-denim" value="Denim"><label for="ft-denim">Denim</label></div>
+              <div class="option-pill"><input type="radio" name="fabricType" id="ft-wool" value="Wool"><label for="ft-wool">Wool</label></div>
+              <div class="option-pill"><input type="radio" name="fabricType" id="ft-polyester" value="Polyester"><label for="ft-polyester">Polyester</label></div>
+              <div class="option-pill"><input type="radio" name="fabricType" id="ft-mixed" value="Mixed Fabric"><label for="ft-mixed">Mixed Fabric</label></div>
+              <div class="option-pill"><input type="radio" name="fabricType" id="ft-unknown" value="Unknown"><label for="ft-unknown">Unknown</label></div>
+            </div>
+          </div>
+
+          <!-- 2. Quantity -->
+          <div class="form-group">
+            <span class="form-label">2. Quantity / Size *</span>
+            <span class="form-hint">Small = scraps or sleeves, Medium = one shirt/pant leg, Large = full bedsheet/coat or multiple clothes.</span>
+            <div class="options-grid">
+              <div class="option-pill"><input type="radio" name="quantity" id="qty-small" value="Small"><label for="qty-small">Small</label></div>
+              <div class="option-pill"><input type="radio" name="quantity" id="qty-medium" value="Medium"><label for="qty-medium">Medium</label></div>
+              <div class="option-pill"><input type="radio" name="quantity" id="qty-large" value="Large"><label for="qty-large">Large</label></div>
+            </div>
+          </div>
+
+          <!-- 3. Condition -->
+          <div class="form-group">
+            <span class="form-label">3. Fabric Condition *</span>
+            <span class="form-hint">Even heavily damaged cloth still has usable sections or strips.</span>
+            <div class="options-grid">
+              <div class="option-pill"><input type="radio" name="condition" id="cond-good" value="Good"><label for="cond-good">Good</label></div>
+              <div class="option-pill"><input type="radio" name="condition" id="cond-slight" value="Slightly Damaged"><label for="cond-slight">Slightly Damaged</label></div>
+              <div class="option-pill"><input type="radio" name="condition" id="cond-heavy" value="Heavily Damaged"><label for="cond-heavy">Heavily Damaged</label></div>
+            </div>
+          </div>
+
+          <!-- 4. Available Tools -->
+          <div class="form-group">
+            <span class="form-label">4. Available Tools * (Select one or more)</span>
+            <span class="form-hint">Pick every tool you have nearby, or choose "No Tools" for fold/braid/knot ideas.</span>
+            <div class="options-grid">
+              <div class="option-pill"><input type="checkbox" name="tools" id="tool-scissors" value="Scissors"><label for="tool-scissors">Scissors</label></div>
+              <div class="option-pill"><input type="checkbox" name="tools" id="tool-needle" value="Needle and Thread"><label for="tool-needle">Needle and Thread</label></div>
+              <div class="option-pill"><input type="checkbox" name="tools" id="tool-machine" value="Sewing Machine"><label for="tool-machine">Sewing Machine</label></div>
+              <div class="option-pill"><input type="checkbox" name="tools" id="tool-glue" value="Glue"><label for="tool-glue">Glue</label></div>
+              <div class="option-pill"><input type="checkbox" name="tools" id="tool-none" value="No Tools"><label for="tool-none">No Tools</label></div>
+            </div>
+          </div>
+
+          <!-- 5. Skill Level -->
+          <div class="form-group">
+            <span class="form-label">5. Your Skill Level *</span>
+            <span class="form-hint">Beginners are prioritized for safe, simple, easy-to-finish projects.</span>
+            <div class="options-grid">
+              <div class="option-pill"><input type="radio" name="skillLevel" id="skill-beginner" value="Beginner"><label for="skill-beginner">Beginner</label></div>
+              <div class="option-pill"><input type="radio" name="skillLevel" id="skill-inter" value="Intermediate"><label for="skill-inter">Intermediate</label></div>
+              <div class="option-pill"><input type="radio" name="skillLevel" id="skill-exp" value="Experienced"><label for="skill-exp">Experienced</label></div>
+            </div>
+          </div>
+
+          <!-- 6. Preferred Product -->
+          <div class="form-group">
+            <span class="form-label">6. Preferred Product *</span>
+            <span class="form-hint">Select what kind of item you would like to make, or choose Any.</span>
+            <div class="options-grid">
+              <div class="option-pill"><input type="radio" name="preferredProduct" id="pref-decor" value="Home Decor"><label for="pref-decor">Home Decor</label></div>
+              <div class="option-pill"><input type="radio" name="preferredProduct" id="pref-fashion" value="Fashion Accessory"><label for="pref-fashion">Fashion Accessory</label></div>
+              <div class="option-pill"><input type="radio" name="preferredProduct" id="pref-storage" value="Storage Product"><label for="pref-storage">Storage Product</label></div>
+              <div class="option-pill"><input type="radio" name="preferredProduct" id="pref-bag" value="Reusable Bag"><label for="pref-bag">Reusable Bag</label></div>
+              <div class="option-pill"><input type="radio" name="preferredProduct" id="pref-any" value="Any"><label for="pref-any">Any</label></div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="generateBtn">
+              Generate Reuse Ideas
+            </button>
+            <button type="button" class="btn btn-secondary" id="resetFormBtn">
+              Clear Selections
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= FEATURE 3: REUSE RECOMMENDATIONS ================= -->
+    <section id="recommendations-section" class="section section-white hidden">
+      <div class="container">
+        <div class="section-header">
+          <h2>Recommended Reuse Ideas</h2>
+          <p>Three distinct projects ranked by how well they match your fabric, quantity, tools, and skill level.</p>
+        </div>
+
+        <div class="summary-bar">
+          <div>
+            <strong>Your Selections:</strong>
+            <div class="summary-tags" id="selectionSummary"></div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="editSelectionsBtn">
+            Try Different Fabric
+          </button>
+        </div>
+
+        <p class="rule-note">
+          Note: Recommendations are calculated locally using predefined rule-based scoring (no external AI service is connected).
+        </p>
+
+        <div class="cards-grid" id="recommendationsGrid">
+          <!-- Populated dynamically by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURE 4: FABRIC RESCUE SCORE & STEP-BY-STEP INSTRUCTIONS ================= -->
+    <section id="instructions-section" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Step-by-Step Project Guide</h2>
+          <p>Review your Fabric Rescue Score summary and follow the numbered steps below.</p>
+        </div>
+
+        <!-- Fabric Rescue Score Summary -->
+        <div id="rescueScoreContainer" class="rescue-score-card">
+          <!-- Populated dynamically by JavaScript -->
+        </div>
+
+        <!-- Step-by-Step Guide Card -->
+        <div class="instructions-card" id="instructionsContainer">
+          <!-- Populated dynamically by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OPTIONAL FEATURE: COMMUNITY REUSE CHALLENGE ================= -->
+    <section id="community-challenge" class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <h2>Community Reuse Challenge (Optional)</h2>
+          <p>Challenge yourself to rescue one unwanted garment and inspire someone else to try reuse.</p>
+        </div>
+
+        <div class="challenge-card">
+          <span class="badge">1-Garment Reuse Challenge</span>
+          <h3 style="color: var(--green-dark); font-size: 1.45rem; margin-bottom: 8px;">
+            Give One Unwanted Garment a Second Life
+          </h3>
+          <p style="color: var(--text-muted); max-width: 760px;">
+            You do not need a big wardrobe makeover to make a difference. Pick just one old shirt,
+            pair of jeans, or fabric scrap, turn it into a useful item with FabricLoop, and share
+            your finished project with friends, classmates, or your college eco-club.
+          </p>
+
+          <div class="challenge-steps">
+            <div class="challenge-step">
+              <strong>1. Pick One Item</strong>
+              <p>Find one clean garment or cloth scrap at home that is no longer worn or used.</p>
+            </div>
+            <div class="challenge-step">
+              <strong>2. Make &amp; Snap a Photo</strong>
+              <p>Follow any FabricLoop guide to create your item and take a quick photo when done.</p>
+            </div>
+            <div class="challenge-step">
+              <strong>3. Share Your Idea</strong>
+              <p>Show your finished project to a friend, student group, or on social media to spread the habit.</p>
+            </div>
+          </div>
+
+          <div class="challenge-share-box">
+            <strong style="color: var(--green-dark);">Shareable Project Note (No login required):</strong>
+            <div class="challenge-message-preview" id="challengePreviewText">
+              I joined the FabricLoop 1-Garment Reuse Challenge to give an old piece of fabric a second life!
+            </div>
+            <div class="challenge-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="copyChallengeBtn">
+                Copy Share Message
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="completeChallengeBtn">
+                Mark Challenge Completed
+              </button>
+              <span class="challenge-status" id="challengeStatus" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURE 5: ABOUT AND IMPACT ================= -->
+    <section id="about-impact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>About FabricLoop &amp; Its Impact</h2>
+          <p>Small reuse habits at home help keep wearable and usable textiles out of landfills.</p>
+        </div>
+
+        <div class="impact-grid">
+          <div class="impact-card">
+            <h3>The Textile Waste Problem</h3>
+            <p>
+              Many clothes and household fabrics are thrown away simply because they have a small tear,
+              stain, or went out of style. Once discarded into mixed trash, useful cotton, denim, and
+              blended fibers are hard to recover and take up landfill space.
+            </p>
+          </div>
+
+          <div class="impact-card">
+            <h3>How Reusing Fabric Helps</h3>
+            <p>
+              Turning one old T-shirt into a shopping bag or worn jeans into a desk pouch extends the
+              useful life of existing materials. It reduces the need to buy new single-use bags,
+              plastic organizers, or gift items.
+            </p>
+          </div>
+
+          <div class="impact-card">
+            <h3>Environmental &amp; Community Benefits</h3>
+            <p>
+              DIY fabric reuse saves money for students and families, encourages practical craft
+              skills, and promotes sustainable habits on college campuses and in local communities.
+              Anyone can participate without expensive tools.
+            </p>
+          </div>
+        </div>
+
+        <div class="hackathon-note">
+          <strong>Project Background:</strong> FabricLoop was created as a first-year engineering
+          college hackathon project focused on Sustainability and Social Impact. This working
+          prototype runs completely in your browser using predefined rule-based matching and sample
+          guides, making it lightweight, free, and accessible without registration.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      <p class="footer-tagline">FabricLoop — "Give Every Fabric a Second Life."</p>
+      <p>Built for Sustainability &amp; Social Impact | Works offline &amp; without login</p>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // =========================================
+    // 1. PREDEFINED PROJECT CATALOG & GUIDES
+    // =========================================
+    const QUANTITY_RANK = {
+      Small: 1,
+      Medium: 2,
+      Large: 3
+    };
+
+    const PROJECTS = [
+      {
+        id: "tshirt-bag",
+        name: "Reusable T-shirt Bag",
+        category: "Reusable Bag",
+        description: "A sturdy, washable tote bag made from an old T-shirt—great for groceries, books, or daily errands.",
+        newPurpose: "Turns an unworn T-shirt into a washable carry bag for groceries, notebooks, or daily errands.",
+        environmentalBenefit: "Keeping a shirt in use as a tote bag can help reduce reliance on disposable bags and keeps reusable fibers out of household trash.",
+        fabrics: ["Cotton", "Polyester", "Mixed Fabric", "Unknown"],
+        minQuantity: "Medium",
+        idealQuantities: ["Medium", "Large"],
+        conditions: ["Good", "Slightly Damaged"],
+        requiredToolGroups: [["Scissors"]],
+        helpfulTools: ["Needle and Thread", "Sewing Machine"],
+        additionalMaterials: [],
+        skills: ["Beginner", "Intermediate", "Experienced"],
+        difficultyLevel: "Beginner",
+        beginnerSafe: true,
+        difficulty: "Beginner",
+        time: "20 - 30 minutes",
+        materials: [
+          "1 old medium or large T-shirt (clean)",
+          "Scissors (to remove sleeves and cut bottom fringe strips)",
+          "Optional: needle and thread or sewing machine for a stitched bottom"
+        ],
+        safety: [
+          "Always cut away from your fingers and body when using scissors.",
+          "Lay the shirt flat on a table before cutting so both layers stay even.",
+          "If using a needle or sewing machine, keep fingers clear of the needle path."
+        ],
+        steps: [
+          "Lay the clean T-shirt flat on a table and smooth out any wrinkles.",
+          "Cut off both sleeves along the sleeve seams to create wide bag handles.",
+          "Cut or widen the neckline into a comfortable U-shape so items fit easily inside.",
+          "To close the bottom: cut 6 to 8 vertical fringe strips (about 8 cm tall) along the bottom hem through both front and back layers.",
+          "Tie each front strip tightly to its matching back strip using double knots. (If you have needle and thread or a sewing machine, you can stitch the bottom shut instead.)",
+          "Turn the shirt inside out if you want the knots hidden inside, and your reusable bag is ready to carry!"
+        ]
+      },
+      {
+        id: "denim-pouch",
+        name: "Denim Pouch",
+        category: "Storage Product",
+        secondaryCategory: "Fashion Accessory",
+        description: "A durable flap pouch made from old jeans or thick fabric to hold pens, chargers, or coins.",
+        newPurpose: "Transforms tough cloth from worn jeans into a durable everyday pouch for pens, earphones, or chargers.",
+        environmentalBenefit: "Reusing sturdy denim delays throwing away thick fabric and can replace buying a new small storage pouch.",
+        fabrics: ["Denim", "Cotton", "Mixed Fabric"],
+        minQuantity: "Small",
+        idealQuantities: ["Small", "Medium", "Large"],
+        conditions: ["Good", "Slightly Damaged", "Heavily Damaged"],
+        requiredToolGroups: [["Scissors"], ["Needle and Thread", "Sewing Machine", "Glue"]],
+        helpfulTools: ["Sewing Machine", "Needle and Thread", "Glue"],
+        additionalMaterials: [],
+        skills: ["Intermediate", "Experienced", "Beginner"],
+        difficultyLevel: "Intermediate",
+        beginnerSafe: false,
+        difficulty: "Beginner to Intermediate",
+        time: "30 - 45 minutes",
+        materials: [
+          "1 pant leg or intact piece of old denim (around 25 cm x 20 cm)",
+          "Scissors",
+          "Needle and thick thread, sewing machine, or strong fabric glue",
+          "Optional: 1 spare button or tie strip for the flap"
+        ],
+        safety: [
+          "Denim is thick—use sharp scissors carefully and take small cuts instead of forcing the blade.",
+          "Use a thimble or thick finger guard if pushing a hand needle through folded denim seams.",
+          "Let fabric glue dry completely in a ventilated area before storing items inside."
+        ],
+        steps: [
+          "Choose a clean, undamaged section from a jeans leg or back pocket area and cut a rectangle about 25 cm long by 18 cm wide.",
+          "Place the denim face down and fold the bottom two-thirds up to create a pocket, leaving the top third as a folding flap.",
+          "Stitch or apply a neat line of fabric glue along the left and right side edges of the folded pocket.",
+          "Wait for glue to set completely (or double-stitch the corners for extra strength).",
+          "Fold the top flap down and optionally sew on a button or small tie strap to keep the pouch closed.",
+          "Pack your pens, earphones, or stationery inside your new denim pouch."
+        ]
+      },
+      {
+        id: "fabric-organizer",
+        name: "Fabric Organizer",
+        category: "Storage Product",
+        secondaryCategory: "Home Decor",
+        description: "A desk or drawer organizer basket made by wrapping sturdy fabric around an old cardboard box.",
+        newPurpose: "Reimagines leftover fabric and a spare cardboard box as a neat organizer basket for your desk or shelf.",
+        environmentalBenefit: "Combining unused fabric with a spare box gives two everyday household items a longer useful life instead of discarding them.",
+        fabrics: ["Denim", "Cotton", "Mixed Fabric", "Polyester", "Unknown"],
+        minQuantity: "Medium",
+        idealQuantities: ["Medium", "Large"],
+        conditions: ["Good", "Slightly Damaged"],
+        requiredToolGroups: [["Scissors"], ["Glue", "Needle and Thread", "Sewing Machine"]],
+        helpfulTools: ["Glue"],
+        additionalMaterials: ["1 clean cardboard box (such as a shoe or cereal box)"],
+        skills: ["Beginner", "Intermediate", "Experienced"],
+        difficultyLevel: "Beginner",
+        beginnerSafe: true,
+        difficulty: "Beginner",
+        time: "35 - 50 minutes",
+        materials: [
+          "Medium or large piece of fabric (such as an old shirt, curtain, or jeans)",
+          "1 clean cardboard box (cereal or shoe box) for structure",
+          "Scissors",
+          "Fabric glue or craft glue (or needle and thread to secure corners)"
+        ],
+        safety: [
+          "Be careful when trimming cardboard with scissors so the blades do not slip.",
+          "Keep glue away from eyes and wash hands after finishing.",
+          "Work on newspaper or scrap paper to protect your desk."
+        ],
+        steps: [
+          "Trim an old cardboard box to your preferred height (about 10 to 14 cm works well for desks).",
+          "Lay the box in the center of your fabric and leave enough extra cloth on all sides to fold up and over the top rim.",
+          "Apply glue onto the outside walls of the box and press the fabric smoothly around each side, folding corners neatly like wrapping a gift.",
+          "Fold the top fabric edges over the inside rim of the box and glue them securely.",
+          "Cut a small fabric rectangle to cover the inside bottom of the box for a clean interior look.",
+          "Let the organizer dry completely, then use it for keys, notebooks, or craft supplies."
+        ]
+      },
+      {
+        id: "fabric-bookmark",
+        name: "Fabric Bookmark",
+        category: "Fashion Accessory",
+        secondaryCategory: "Home Decor",
+        description: "A slim, colorful bookmark made from leftover fabric strips—perfect for using up small scraps.",
+        newPurpose: "Gives even small leftover fabric scraps a practical everyday role as a soft, reusable bookmark.",
+        environmentalBenefit: "Finding a use for small scraps helps reduce leftover textile offcuts that often get swept straight into the trash.",
+        fabrics: ["Cotton", "Denim", "Wool", "Polyester", "Mixed Fabric", "Unknown"],
+        minQuantity: "Small",
+        idealQuantities: ["Small", "Medium"],
+        conditions: ["Good", "Slightly Damaged", "Heavily Damaged"],
+        requiredToolGroups: [],
+        cutNeededIfNotSmall: true,
+        helpfulTools: ["Scissors", "Glue", "Needle and Thread"],
+        additionalMaterials: ["Optional: a thin strip of scrap cardboard or cardstock for stiffness"],
+        skills: ["Beginner", "Intermediate", "Experienced"],
+        difficultyLevel: "Beginner",
+        beginnerSafe: true,
+        difficulty: "Beginner",
+        time: "15 - 20 minutes",
+        materials: [
+          "Small fabric scrap (about 18 cm x 6 cm)",
+          "Optional: thin scrap cardstock or cardboard strip for stiffness",
+          "Scissors, glue, or needle and thread (or fold and knot an already small strip if using No Tools)"
+        ],
+        safety: [
+          "Cut slowly on a flat surface when shaping narrow strips.",
+          "If stitching edges, keep fingers away from the needle tip.",
+          "Ensure glue is fully dry before placing the bookmark inside a book."
+        ],
+        steps: [
+          "Select an intact, colorful piece of fabric about 18 cm long and 6 to 8 cm wide.",
+          "If using cardstock for stiffness, cut a card strip slightly smaller than the fabric (around 16 cm x 4.5 cm).",
+          "Place the card strip in the center and fold the long fabric edges over the back, securing with glue or simple running stitches. (For a No Tools bookmark using a small scrap, fold the strip lengthwise into three layers and tie a tight knot at each end.)",
+          "Fold and secure the top and bottom ends neatly so no raw edge shows.",
+          "Optional: tie a leftover thread or yarn tassel through one end.",
+          "Place it in your favorite textbook or novel."
+        ]
+      },
+      {
+        id: "patchwork-decoration",
+        name: "Patchwork Decoration",
+        category: "Home Decor",
+        description: "A decorative wall hanging or table mat created by joining small salvaged fabric squares together.",
+        newPurpose: "Rescues undamaged squares from worn textiles by joining them into a colorful mat or wall hanging.",
+        environmentalBenefit: "Salvaging intact pieces from damaged clothes extends the life of usable cloth and avoids buying new decorative fabrics.",
+        fabrics: ["Cotton", "Denim", "Wool", "Polyester", "Mixed Fabric", "Unknown"],
+        minQuantity: "Small",
+        idealQuantities: ["Small", "Medium", "Large"],
+        conditions: ["Slightly Damaged", "Heavily Damaged", "Good"],
+        requiredToolGroups: [["Scissors"], ["Needle and Thread", "Sewing Machine", "Glue"]],
+        helpfulTools: ["Sewing Machine", "Needle and Thread"],
+        additionalMaterials: ["1 plain backing cloth piece (such as an old pillowcase or shirt)"],
+        skills: ["Intermediate", "Experienced"],
+        difficultyLevel: "Intermediate",
+        beginnerSafe: false,
+        difficulty: "Intermediate",
+        time: "45 - 60 minutes",
+        materials: [
+          "Multiple small squares or rectangles cut from undamaged parts of old clothes",
+          "1 backing cloth piece (can be a faded sheet or shirt)",
+          "Scissors",
+          "Needle and thread, sewing machine, or fabric glue"
+        ],
+        safety: [
+          "Use pins carefully when aligning squares so you do not prick your fingers.",
+          "Unplug the sewing machine before changing needles or threading.",
+          "Take short breaks while hand-stitching to avoid hand strain."
+        ],
+        steps: [
+          "Cut 4 to 9 equal squares (for example, 8 cm x 8 cm each) from the best areas of your leftover fabric.",
+          "Arrange the squares on a table into a pattern you like.",
+          "Sew the squares together edge-to-edge into rows, then join the rows together (or glue them side by side onto a larger backing cloth).",
+          "Attach the finished patchwork front onto a plain backing cloth to hide seams and add thickness.",
+          "Hem or fold the outer border neatly using stitches or fabric glue.",
+          "Display it as a desk mat, wall banner, or mini table centerpiece."
+        ]
+      },
+      {
+        id: "cushion-cover",
+        name: "Cushion Cover",
+        category: "Home Decor",
+        description: "A cozy throw pillow cover made from an old sweater, shirt, or large cloth piece—stitched or no-sew knotted.",
+        newPurpose: "Turns a large garment, sweater, or sheet into a soft, removable cover for an existing cushion.",
+        environmentalBenefit: "Refreshing an existing pillow with old fabric keeps both the pillow and the cloth in use longer without consuming new materials.",
+        fabrics: ["Cotton", "Wool", "Denim", "Polyester", "Mixed Fabric", "Unknown"],
+        minQuantity: "Medium",
+        idealQuantities: ["Large", "Medium"],
+        conditions: ["Good", "Slightly Damaged"],
+        requiredToolGroups: [["Scissors"]],
+        helpfulTools: ["Needle and Thread", "Sewing Machine"],
+        additionalMaterials: ["1 old cushion or pillow insert"],
+        skills: ["Beginner", "Intermediate", "Experienced"],
+        difficultyLevel: "Beginner",
+        beginnerSafe: true,
+        difficulty: "Beginner to Intermediate",
+        time: "35 - 50 minutes",
+        materials: [
+          "1 medium or large piece of fabric, sweater, or button-up shirt",
+          "1 old cushion or pillow insert",
+          "Scissors",
+          "Needle and thread, sewing machine, or no-sew fringe knotting"
+        ],
+        safety: [
+          "Check old sweaters or shirts for loose pins or sharp broken buttons before cutting.",
+          "Cut slowly through thick wool or layered fabric.",
+          "Keep scissors closed and stored safely when not in use."
+        ],
+        steps: [
+          "Measure your cushion and cut two matching fabric squares about 6 cm larger than the cushion on every side.",
+          "If using needle and thread or a sewing machine: place the two squares with their pretty sides facing inward and sew three sides closed.",
+          "Turn the cover right-side out, slip the cushion inside, and stitch the fourth side shut by hand.",
+          "For a No-Sew version: place the cushion between the two squares, cut 5 cm fringe strips around all four borders, and double-knot matching front and back strips together.",
+          "Fluff the pillow and place it on your sofa, bed, or study chair."
+        ]
+      },
+      {
+        id: "braided-coaster",
+        name: "Braided Fabric Coaster",
+        category: "Home Decor",
+        description: "A thick, absorbent mug coaster made by braiding three strips of worn or damaged cloth.",
+        newPurpose: "Converts worn or torn strips of fabric into a thick, braided mug coaster for your desk or table.",
+        environmentalBenefit: "Braiding heavily worn strips keeps frayed textiles out of the waste bin by giving them a sturdy household purpose.",
+        fabrics: ["Cotton", "Wool", "Mixed Fabric", "Polyester", "Unknown", "Denim"],
+        minQuantity: "Small",
+        idealQuantities: ["Small", "Medium", "Large"],
+        conditions: ["Heavily Damaged", "Slightly Damaged", "Good"],
+        requiredToolGroups: [],
+        helpfulTools: ["Scissors", "Glue", "Needle and Thread"],
+        additionalMaterials: [],
+        skills: ["Beginner", "Intermediate", "Experienced"],
+        difficultyLevel: "Beginner",
+        beginnerSafe: true,
+        difficulty: "Beginner",
+        time: "20 - 30 minutes",
+        materials: [
+          "3 long fabric strips (about 3 cm wide and 45 cm long—can be torn from worn cotton or cut with scissors)",
+          "Optional: glue or needle and thread to hold the coiled spiral together"
+        ],
+        safety: [
+          "If tearing cotton strips by hand, make only a tiny starter nick and pull gently away from your face.",
+          "Do not place hot pans directly on synthetic polyester coasters—use them for mugs and cold glasses."
+        ],
+        steps: [
+          "Cut or gently tear three long strips of fabric of similar width (around 3 cm wide).",
+          "Tie the three strips together in one firm knot at the top.",
+          "Braid the three strips tightly all the way to the end, keeping even tension.",
+          "Tie a knot at the end of the braid to keep it from unraveling.",
+          "Coil the braid into a flat circle starting from the center.",
+          "Secure the coil with a few hand stitches, a dab of fabric glue between layers, or tuck and tie the tail end around the outer edge."
+        ]
+      },
+      {
+        id: "fabric-scrunchie",
+        name: "Fabric Hair Scrunchie & Tie Band",
+        category: "Fashion Accessory",
+        description: "A soft hair scrunchie or knotted headband made from light fabric strips—ideal for small or medium pieces.",
+        newPurpose: "Reuses light leftover cloth strips as a wearable hair scrunchie or knotted headband.",
+        environmentalBenefit: "Turning small cloth pieces into accessories reduces fabric scraps and can replace buying new packaged hair accessories.",
+        fabrics: ["Cotton", "Polyester", "Mixed Fabric", "Unknown"],
+        minQuantity: "Small",
+        idealQuantities: ["Small", "Medium"],
+        conditions: ["Good", "Slightly Damaged"],
+        requiredToolGroups: [["Scissors"]],
+        helpfulTools: ["Needle and Thread", "Sewing Machine", "Glue"],
+        additionalMaterials: ["1 hair elastic (needed only if making a scrunchie; skip for a knotted tie band)"],
+        skills: ["Beginner", "Intermediate", "Experienced"],
+        difficultyLevel: "Beginner",
+        beginnerSafe: true,
+        difficulty: "Beginner",
+        time: "15 - 25 minutes",
+        materials: [
+          "1 rectangular fabric strip (about 45 cm x 10 cm for a scrunchie, or 60 cm x 8 cm for a knotted band)",
+          "1 hair elastic (optional for a knotted headband)",
+          "Scissors, plus needle and thread, sewing machine, or glue for a scrunchie"
+        ],
+        safety: [
+          "If using a safety pin to pull elastic through the fabric tube, make sure the pin stays clasped inside.",
+          "Take care when trimming loose threads near finished stitches."
+        ],
+        steps: [
+          "Cut a rectangular strip from an undamaged section of soft cloth.",
+          "For a simple Tie Band: fold the strip lengthwise twice to hide raw edges, wrap around your hair or wrist, and tie a neat bow or knot.",
+          "For a Scrunchie: fold the strip lengthwise with the patterned side inside and sew or glue along the long edge to form a tube.",
+          "Turn the tube right-side out so the seam sits inside.",
+          "Thread a hair elastic through the tube (or insert an elastic band and tie its ends securely).",
+          "Tuck one fabric end inside the other and sew or glue the opening shut."
+        ]
+      }
+    ];
+
+    // =========================================
+    // 2. DOM ELEMENTS & STATE
+    // =========================================
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const fabricForm = document.getElementById("fabricForm");
+    const formError = document.getElementById("formError");
+    const resetFormBtn = document.getElementById("resetFormBtn");
+    const recommendationsSection = document.getElementById("recommendations-section");
+    const recommendationsGrid = document.getElementById("recommendationsGrid");
+    const selectionSummary = document.getElementById("selectionSummary");
+    const editSelectionsBtn = document.getElementById("editSelectionsBtn");
+    const instructionsSection = document.getElementById("instructions-section");
+    const rescueScoreContainer = document.getElementById("rescueScoreContainer");
+    const instructionsContainer = document.getElementById("instructionsContainer");
+    const challengePreviewText = document.getElementById("challengePreviewText");
+    const copyChallengeBtn = document.getElementById("copyChallengeBtn");
+    const completeChallengeBtn = document.getElementById("completeChallengeBtn");
+    const challengeStatus = document.getElementById("challengeStatus");
+
+    let currentSelections = null;
+    let currentTopProjects = [];
+    let activeProjectId = "tshirt-bag";
+    let challengeCompleted = false;
+
+    // =========================================
+    // 3. MOBILE MENU TOGGLE
+    // =========================================
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // =========================================
+    // 4. "NO TOOLS" CHECKBOX SMART BEHAVIOR
+    // =========================================
+    const toolCheckboxes = Array.from(document.querySelectorAll('input[name="tools"]'));
+    const noToolsCheckbox = document.getElementById("tool-none");
+
+    toolCheckboxes.forEach((checkbox) => {
+      checkbox.addEventListener("change", () => {
+        if (checkbox === noToolsCheckbox && noToolsCheckbox.checked) {
+          toolCheckboxes.forEach((cb) => {
+            if (cb !== noToolsCheckbox) cb.checked = false;
+          });
+        } else if (checkbox !== noToolsCheckbox && checkbox.checked) {
+          noToolsCheckbox.checked = false;
+        }
+      });
+    });
+
+    // =========================================
+    // 5. IMPROVED RULE-BASED RECOMMENDATION ENGINE
+    // =========================================
+    function getRadioValue(name) {
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      return checked ? checked.value : "";
+    }
+
+    function getCheckedValues(name) {
+      return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
+    }
+
+    function evaluateProject(project, user) {
+      let score = 0;
+      const matchedCriteria = [];
+      const suitabilityReasons = [];
+      const missingTools = [];
+      const additionalNotes = [];
+      let insufficientQuantity = false;
+      let skillMismatchForBeginner = false;
+
+      // 1. Fabric Type Match
+      if (project.fabrics.includes(user.fabricType)) {
+        score += 22;
+        matchedCriteria.push("Fabric Type");
+        suitabilityReasons.push(`works well with ${user.fabricType.toLowerCase()} fabric`);
+      } else {
+        score -= 6;
+        suitabilityReasons.push(`can be adapted for ${user.fabricType.toLowerCase()} (though other fabrics are easier)`);
+      }
+
+      // 2. Quantity Sufficiency Check
+      const userQtyRank = QUANTITY_RANK[user.quantity];
+      const minQtyRank = QUANTITY_RANK[project.minQuantity];
+
+      if (userQtyRank < minQtyRank) {
+        insufficientQuantity = true;
+        score -= 32;
+        additionalNotes.push(
+          `Fabric quantity note: "${user.quantity}" may not be enough (${project.minQuantity} or larger fabric is needed).`
+        );
+      } else if (project.idealQuantities.includes(user.quantity)) {
+        score += 20;
+        matchedCriteria.push("Quantity");
+        suitabilityReasons.push(`${user.quantity.toLowerCase()} fabric provides the right amount of material`);
+      } else {
+        score += 12;
+        matchedCriteria.push("Quantity");
+        suitabilityReasons.push(`you have more than enough fabric (${user.quantity.toLowerCase()}) to complete it`);
+      }
+
+      // 3. Condition Match
+      if (project.conditions.includes(user.condition)) {
+        score += 18;
+        matchedCriteria.push("Condition");
+        if (user.condition === "Heavily Damaged") {
+          suitabilityReasons.push("turns heavily damaged cloth into usable strips or salvaged sections");
+        } else if (user.condition === "Slightly Damaged") {
+          suitabilityReasons.push("works around minor tears or worn areas");
+        } else {
+          suitabilityReasons.push("takes advantage of fabric in good condition");
+        }
+      } else if (user.condition === "Heavily Damaged") {
+        score -= 14;
+        additionalNotes.push("Condition note: heavily damaged fabric may require cutting around large tears.");
+      } else {
+        score += 4;
+      }
+
+      // 4. Available Tools Check
+      const effectiveToolGroups = [...project.requiredToolGroups];
+      if (project.cutNeededIfNotSmall && user.quantity !== "Small") {
+        effectiveToolGroups.push(["Scissors"]);
+      }
+
+      const userHasNoTools = user.tools.includes("No Tools");
+
+      effectiveToolGroups.forEach((group) => {
+        const hasAnyFromGroup = !userHasNoTools && user.tools.some((tool) => group.includes(tool));
+        if (!hasAnyFromGroup) {
+          missingTools.push(group.join(" or "));
+          score -= 28;
+        }
+      });
+
+      if (missingTools.length === 0) {
+        score += 25;
+        matchedCriteria.push("Available Tools");
+
+        const usedHelpfulTools = user.tools.filter(
+          (tool) =>
+            effectiveToolGroups.some((g) => g.includes(tool)) ||
+            (project.helpfulTools && project.helpfulTools.includes(tool))
+        );
+
+        if (userHasNoTools) {
+          suitabilityReasons.push("can be made with No Tools using simple folding, braiding, or knotting");
+        } else if (usedHelpfulTools.length > 0) {
+          suitabilityReasons.push(`uses your available ${usedHelpfulTools.join(" & ").toLowerCase()}`);
+          score += 4;
+        } else {
+          suitabilityReasons.push("fits the tools you selected");
+        }
+      } else {
+        additionalNotes.push(`Additional tool needed: ${missingTools.join(" and ")}.`);
+      }
+
+      // 5. Skill Level & Safe Beginner Prioritization
+      if (user.skillLevel === "Beginner") {
+        if (project.beginnerSafe && project.difficultyLevel === "Beginner") {
+          score += 24;
+          matchedCriteria.push("Skill Level");
+          suitabilityReasons.push("is safe and beginner-friendly with simple steps");
+        } else {
+          skillMismatchForBeginner = true;
+          score -= 24;
+          additionalNotes.push("Skill note: involves thicker layers or detailed stitching that takes extra care for beginners.");
+        }
+      } else if (user.skillLevel === "Intermediate") {
+        if (project.difficultyLevel === "Intermediate") {
+          score += 22;
+          matchedCriteria.push("Skill Level");
+          suitabilityReasons.push("is well suited to your intermediate skill level");
+        } else {
+          score += 14;
+          matchedCriteria.push("Skill Level");
+          suitabilityReasons.push("is comfortable to complete at your intermediate skill level");
+        }
+      } else {
+        if (project.difficultyLevel === "Intermediate") {
+          score += 20;
+          matchedCriteria.push("Skill Level");
+          suitabilityReasons.push("lets you apply your experience to detailed shaping and finishing");
+        } else {
+          score += 14;
+          matchedCriteria.push("Skill Level");
+          suitabilityReasons.push("will be quick and straightforward for your experience level");
+        }
+      }
+
+      // 6. Preferred Product Match
+      if (user.preferredProduct === "Any") {
+        score += 12;
+        matchedCriteria.push("Preferred Product");
+      } else if (project.category === user.preferredProduct) {
+        score += 30;
+        matchedCriteria.push("Preferred Product");
+        suitabilityReasons.push(`directly matches your choice of ${user.preferredProduct}`);
+      } else if (project.secondaryCategory === user.preferredProduct) {
+        score += 22;
+        matchedCriteria.push("Preferred Product");
+        suitabilityReasons.push(`also works well as a ${user.preferredProduct}`);
+      }
+
+      // 7. Extra Household Materials Note
+      if (project.additionalMaterials && project.additionalMaterials.length > 0) {
+        additionalNotes.push(`Additional material needed: ${project.additionalMaterials.join(", ")}.`);
+      }
+
+      // 8. Reward projects that match more selections
+      score += matchedCriteria.length * 6;
+
+      const isFullySuitable =
+        !insufficientQuantity &&
+        missingTools.length === 0 &&
+        !skillMismatchForBeginner;
+
+      return {
+        project,
+        score,
+        matchedCriteria,
+        suitabilityReasons,
+        missingTools,
+        insufficientQuantity,
+        additionalNotes,
+        isFullySuitable
+      };
+    }
+
+    function selectTopThreeRecommendations(user) {
+      const evaluated = PROJECTS.map((project) => evaluateProject(project, user));
+
+      evaluated.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        if (a.missingTools.length !== b.missingTools.length) {
+          return a.missingTools.length - b.missingTools.length;
+        }
+        if (b.matchedCriteria.length !== a.matchedCriteria.length) {
+          return b.matchedCriteria.length - a.matchedCriteria.length;
+        }
+        return a.project.name.localeCompare(b.project.name);
+      });
+
+      const suitable = evaluated.filter((item) => item.isFullySuitable);
+      const selected = [];
+      const usedIds = new Set();
+
+      for (const item of suitable) {
+        if (selected.length < 3 && !usedIds.has(item.project.id)) {
+          selected.push(item);
+          usedIds.add(item.project.id);
+        }
+      }
+
+      if (selected.length < 3) {
+        for (const item of evaluated) {
+          if (selected.length < 3 && !usedIds.has(item.project.id)) {
+            selected.push(item);
+            usedIds.add(item.project.id);
+          }
+        }
+      }
+
+      return selected;
+    }
+
+    fabricForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const fabricType = getRadioValue("fabricType");
+      const quantity = getRadioValue("quantity");
+      const condition = getRadioValue("condition");
+      const tools = getCheckedValues("tools");
+      const skillLevel = getRadioValue("skillLevel");
+      const preferredProduct = getRadioValue("preferredProduct");
+
+      const missing = [];
+      if (!fabricType) missing.push("Fabric Type");
+      if (!quantity) missing.push("Quantity");
+      if (!condition) missing.push("Fabric Condition");
+      if (tools.length === 0) missing.push("Available Tools");
+      if (!skillLevel) missing.push("Skill Level");
+      if (!preferredProduct) missing.push("Preferred Product");
+
+      if (missing.length > 0) {
+        formError.innerHTML = `<strong>Please complete all required fields:</strong> ${missing.join(", ")}.`;
+        formError.classList.remove("hidden");
+        formError.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      formError.classList.add("hidden");
+
+      currentSelections = {
+        fabricType,
+        quantity,
+        condition,
+        tools,
+        skillLevel,
+        preferredProduct
+      };
+
+      const topResults = selectTopThreeRecommendations(currentSelections);
+      currentTopProjects = topResults.map((item) => item.project);
+
+      renderRecommendations(topResults, currentSelections);
+      // Update active rescue summary & challenge share preview if user views guides
+      renderRescueScore(PROJECTS.find((p) => p.id === activeProjectId) || currentTopProjects[0]);
+      updateChallengeSharePreview();
+
+      recommendationsSection.classList.remove("hidden");
+      recommendationsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    resetFormBtn.addEventListener("click", () => {
+      fabricForm.reset();
+      formError.classList.add("hidden");
+      recommendationsSection.classList.add("hidden");
+      currentSelections = null;
+      currentTopProjects = [];
+      renderRescueScore(PROJECTS.find((p) => p.id === activeProjectId) || PROJECTS[0]);
+      updateChallengeSharePreview();
+    });
+
+    editSelectionsBtn.addEventListener("click", () => {
+      document.getElementById("fabric-form-section").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // =========================================
+    // 6. RENDER RECOMMENDATIONS
+    // =========================================
+    function renderRecommendations(results, user) {
+      const tags = [
+        `Fabric: ${user.fabricType}`,
+        `Size: ${user.quantity}`,
+        `Condition: ${user.condition}`,
+        `Tools: ${user.tools.join(", ")}`,
+        `Skill: ${user.skillLevel}`,
+        `Goal: ${user.preferredProduct}`
+      ];
+
+      selectionSummary.innerHTML = tags
+        .map((tag) => `<span class="summary-tag">${tag}</span>`)
+        .join("");
+
+      const rankLabels = ["Top Match #1", "Great Match #2", "Good Option #3"];
+
+      recommendationsGrid.innerHTML = results
+        .map((result, index) => {
+          const { project, matchedCriteria, suitabilityReasons, additionalNotes } = result;
+          const whyRaw = suitabilityReasons.join("; ");
+          const whyText = whyRaw.charAt(0).toUpperCase() + whyRaw.slice(1) + ".";
+          const materialsPreview = project.materials.slice(0, 2).join("; ");
+
+          const extraBoxHtml = additionalNotes.length > 0
+            ? `<div class="rec-extra"><strong>Heads-up:</strong> ${additionalNotes.join(" ")}</div>`
+            : `<div class="rec-extra rec-extra-clear"><strong>Ready to start:</strong> Uses only your selected fabric and tools.</div>`;
+
+          return `
+            <article class="rec-card">
+              <div>
+                <div class="rec-badges-row">
+                  <span class="rec-rank">${rankLabels[index]}</span>
+                  <span class="rec-match-count">Matches ${matchedCriteria.length}/6 selections</span>
+                </div>
+                <h3>${project.name}</h3>
+                <p class="rec-desc">${project.description}</p>
+                <div class="rec-why">
+                  <strong>Why this matches:</strong> ${whyText}
+                </div>
+                ${extraBoxHtml}
+                <ul class="rec-meta">
+                  <li><strong>Difficulty:</strong> ${project.difficulty}</li>
+                  <li><strong>Estimated Time:</strong> ${project.time}</li>
+                  <li><strong>Materials:</strong> ${materialsPreview}</li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                class="btn btn-primary view-instructions-btn"
+                data-project-id="${project.id}"
+              >
+                View Instructions
+              </button>
+            </article>
+          `;
+        })
+        .join("");
+
+      document.querySelectorAll(".view-instructions-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-project-id");
+          renderInstructions(id);
+          instructionsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    // =========================================
+    // 7. FABRIC RESCUE SCORE CALCULATION & RENDER
+    // =========================================
+    function calculateRescueScore(project, user) {
+      if (!user) {
+        return null;
+      }
+
+      const evaluation = evaluateProject(project, user);
+      let rescuePoints = 50; // Base points for choosing to reuse fabric instead of discarding it
+
+      // Bonus for rescuing worn or damaged fabric
+      if (user.condition === "Heavily Damaged") {
+        rescuePoints += 20;
+      } else if (user.condition === "Slightly Damaged") {
+        rescuePoints += 15;
+      } else {
+        rescuePoints += 10;
+      }
+
+      // Match alignment points (up to 20)
+      rescuePoints += Math.round((evaluation.matchedCriteria.length / 6) * 20);
+
+      // Practical readiness bonus (up to 10)
+      if (evaluation.missingTools.length === 0 && !evaluation.insufficientQuantity) {
+        rescuePoints += 10;
+      } else {
+        rescuePoints += 4;
+      }
+
+      const finalScore = Math.min(100, rescuePoints);
+      let label = "Good Fabric Rescue";
+      if (finalScore >= 90) label = "Excellent Fabric Rescue";
+      else if (finalScore >= 80) label = "Strong Fabric Rescue";
+
+      return {
+        score: finalScore,
+        label
+      };
+    }
+
+    function renderRescueScore(project) {
+      const scoreData = calculateRescueScore(project, currentSelections);
+
+      if (!currentSelections) {
+        rescueScoreContainer.innerHTML = `
+          <div class="rescue-score-header">
+            <div>
+              <h3>Fabric Rescue Score</h3>
+              <p class="rescue-score-subtitle">
+                Complete the Reuse Finder form above to calculate a personalized Fabric Rescue Score for this project.
+              </p>
+            </div>
+            <a href="#fabric-form-section" class="btn btn-secondary btn-sm">
+              Select Fabric Details
+            </a>
+          </div>
+
+          <div class="rescue-grid">
+            <div class="rescue-item">
+              <span class="rescue-item-label">Selected Fabric Type</span>
+              <span class="rescue-item-value">Not selected yet</span>
+            </div>
+            <div class="rescue-item">
+              <span class="rescue-item-label">Quantity Category Selected</span>
+              <span class="rescue-item-value">Not selected yet</span>
+            </div>
+            <div class="rescue-item">
+              <span class="rescue-item-label">Recommended Reuse Project</span>
+              <span class="rescue-item-value">${project.name}</span>
+            </div>
+          </div>
+
+          <div class="rescue-details">
+            <div class="rescue-detail-box">
+              <strong>How This Gives Fabric a New Purpose</strong>
+              ${project.newPurpose}
+            </div>
+            <div class="rescue-detail-box">
+              <strong>Potential Environmental Benefit</strong>
+              ${project.environmentalBenefit}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      rescueScoreContainer.innerHTML = `
+        <div class="rescue-score-header">
+          <div>
+            <h3>Fabric Rescue Score</h3>
+            <p class="rescue-score-subtitle">
+              Simple reuse summary for your selected fabric and project.
+            </p>
+          </div>
+          <div class="rescue-badge">
+            ${scoreData.score} / 100 — ${scoreData.label}
+          </div>
+        </div>
+
+        <div class="rescue-grid">
+          <div class="rescue-item">
+            <span class="rescue-item-label">Selected Fabric Type</span>
+            <span class="rescue-item-value">${currentSelections.fabricType}</span>
+          </div>
+          <div class="rescue-item">
+            <span class="rescue-item-label">Quantity Category Selected</span>
+            <span class="rescue-item-value">${currentSelections.quantity} (category only)</span>
+          </div>
+          <div class="rescue-item">
+            <span class="rescue-item-label">Recommended Reuse Project</span>
+            <span class="rescue-item-value">${project.name}</span>
+          </div>
+        </div>
+
+        <div class="rescue-details">
+          <div class="rescue-detail-box">
+            <strong>How This Gives Fabric a New Purpose</strong>
+            ${project.newPurpose}
+          </div>
+          <div class="rescue-detail-box">
+            <strong>Potential Environmental Benefit</strong>
+            ${project.environmentalBenefit}
+          </div>
+        </div>
+
+        <p class="rescue-disclaimer">
+          Note: The Fabric Rescue Score reflects rule-based reuse suitability and garment condition in this prototype—it is not a measured weight or verified carbon calculation.
+        </p>
+      `;
+    }
+
+    // =========================================
+    // 8. RENDER STEP-BY-STEP INSTRUCTIONS
+    // =========================================
+    function renderInstructions(projectId) {
+      const project = PROJECTS.find((p) => p.id === projectId) || PROJECTS[0];
+      activeProjectId = project.id;
+
+      renderRescueScore(project);
+      updateChallengeSharePreview();
+
+      const backButtonHtml = currentTopProjects.length > 0
+        ? `<button type="button" class="btn btn-secondary btn-sm" id="backToRecsBtn">Back to Recommendations</button>`
+        : `<a href="#fabric-form-section" class="btn btn-secondary btn-sm">Find Ideas for Your Fabric</a>`;
+
+      const guideButtonsHtml = PROJECTS.map(
+        (p) => `
+          <button
+            type="button"
+            class="guide-chip ${p.id === project.id ? "active" : ""}"
+            data-guide-id="${p.id}"
+          >
+            ${p.name}
+          </button>
+        `
+      ).join("");
+
+      instructionsContainer.innerHTML = `
+        <div class="instructions-top">
+          <div>
+            <h2>${project.name}</h2>
+            <p>${project.description}</p>
+            <div class="meta-badges">
+              <span class="meta-badge">Difficulty: ${project.difficulty}</span>
+              <span class="meta-badge">Approx. Time: ${project.time}</span>
+              <span class="meta-badge">Category: ${project.category}</span>
+            </div>
+          </div>
+          <div>
+            ${backButtonHtml}
+          </div>
+        </div>
+
+        <div class="instructions-columns">
+          <div>
+            <div class="box-panel">
+              <h3>Materials Needed</h3>
+              <ul class="materials-list">
+                ${project.materials.map((item) => `<li>${item}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="safety-box">
+              <h3>Safety Reminders</h3>
+              <ul>
+                ${project.safety.map((tip) => `<li>${tip}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="color: var(--green-dark); margin-bottom: 14px; font-size: 1.2rem;">
+              Numbered Steps
+            </h3>
+            <ol class="numbered-steps">
+              ${project.steps.map((step) => `<li><span>${step}</span></li>`).join("")}
+            </ol>
+          </div>
+        </div>
+
+        <div class="quick-guides-bar">
+          <p>Explore all built-in step-by-step guides:</p>
+          <div class="guide-chips">
+            ${guideButtonsHtml}
+          </div>
+        </div>
+      `;
+
+      const backBtn = document.getElementById("backToRecsBtn");
+      if (backBtn) {
+        backBtn.addEventListener("click", () => {
+          recommendationsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+
+      instructionsContainer.querySelectorAll(".guide-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const nextId = chip.getAttribute("data-guide-id");
+          renderInstructions(nextId);
+        });
+      });
+    }
+
+    // =========================================
+    // 9. OPTIONAL COMMUNITY REUSE CHALLENGE
+    // =========================================
+    function updateChallengeSharePreview() {
+      const activeProject = PROJECTS.find((p) => p.id === activeProjectId) || PROJECTS[0];
+      if (currentSelections) {
+        challengePreviewText.textContent =
+          `I joined the FabricLoop 1-Garment Reuse Challenge! I'm turning my ${currentSelections.fabricType.toLowerCase()} fabric (${currentSelections.quantity.toLowerCase()} size category) into a ${activeProject.name}. Give every fabric a second life!`;
+      } else {
+        challengePreviewText.textContent =
+          `I joined the FabricLoop 1-Garment Reuse Challenge and explored the ${activeProject.name} guide to give an unwanted garment a second life!`;
+      }
+    }
+
+    copyChallengeBtn.addEventListener("click", async () => {
+      const message = challengePreviewText.textContent;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(message);
+        } else {
+          const tempInput = document.createElement("textarea");
+          tempInput.value = message;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+        }
+        challengeStatus.textContent = "Message copied! You can paste and share it anywhere.";
+      } catch (err) {
+        challengeStatus.textContent = "Select and copy the message above to share your project.";
+      }
+    });
+
+    completeChallengeBtn.addEventListener("click", () => {
+      challengeCompleted = !challengeCompleted;
+      if (challengeCompleted) {
+        completeChallengeBtn.textContent = "Challenge Completed";
+        challengeStatus.textContent = "Great job giving an unwanted garment a second life!";
+      } else {
+        completeChallengeBtn.textContent = "Mark Challenge Completed";
+        challengeStatus.textContent = "";
+      }
+    });
+
+    // Initialize default guide and rescue score preview on load
+    renderInstructions(activeProjectId);
+  </script>
+</body>
+</html>
